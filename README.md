@@ -136,20 +136,57 @@ The project combines Tailwind CSS 4 with CSS custom properties for a flexible th
 The application implements a **theming system** using CSS custom properties defined in `common/styles/style.css`. This approach provides both light and dark mode support with semantic color naming:
 
 **Light Mode:**
-- `--text`: #6b6375 (regular text)
-- `--text-h`: #08060d (headings)
-- `--bg`: #fff (background)
-- `--border`: #e5e4e7 (borders)
-- `--code-bg`: #f4f3ec (code blocks)
-- `--accent`: #aa3bff (primary accent - purple)
-- `--accent-bg`: rgba(170, 59, 255, 0.1) (accent background)
-- `--accent-border`: rgba(170, 59, 255, 0.5) (accent borders)
+- `--text`: #404146; (regular text)
+- `--text-h`: #111827; (headings)
+- `--bg`: #ffffff; (background)
+- `--border`: #F0F1F5; (borders)
+- `--code-bg`: #ffffff; (code blocks)
+
+- `--accent`: hsl(230, 92%, 52%); (primary accent - blue)
+- `--accent-bg`: hsla(230, 92%, 52%, 1); (accent background)
+- `--accent-border`: hsl(230, 92%, 52%); (accent borders)
+
+- `--danger`: hsl(353, 92%, 61%); (primary danger - red)
+- `--danger-bg`: hsla(353, 92%, 61%, 1); (danger background)
+- `--danger-border`: hsl(353, 92%, 61%); (danger borders)
+  
+- `--warning`: hsl(40, 92%, 52%); (primary warning - yellow)
+- `--warning-bg`: hsla(40, 92%, 52%, 1); (warning background)
+- `--warning-border`: hsl(40, 92%, 52%); (warning borders)
+  
+- `--success`: hsl(154, 92%, 32%); (primary success - green)
+- `--success-bg`: hsla(154, 92%, 32%, 1); (success background)
+- `--success-border`: hsl(154, 92%, 32%); (success borders)
+
 - `--shadow`: Optimized shadow stack
 
 **Dark Mode:**
 - Automatically switches via CSS media query `@media (prefers-color-scheme: dark)`
 - Adjusted colors for better contrast and readability
 
+- `--text`: #a0a1a6; (regular text)
+- `--text-h`: #e0e1e6; (headings)
+- `--bg`: #0A0B10; (background)
+- `--border`: #27282d; (borders)
+- `--code-bg`: #16171B; (code blocks)
+
+- `--accent`: hsl(226, 91%, 62%); (primary accent - blue)
+- `--accent-bg`: hsla(226, 91%, 62%, 0.1); (accent background)
+- `--accent-border`: hsl(226, 91%, 62%); (accent borders)
+
+- `--danger`: hsl(353, 92%, 62%); (primary danger - blue)
+- `--danger-bg`: hsla(353, 92%, 62%, 0.1); (danger background)
+- `--danger-border`: hsl(353, 92%, 62%); (danger borders)
+
+- `--warning`: hsl(40, 92%, 62%); (primary warning - blue)
+- `--warning-bg`: hsla(40, 92%, 62%, 0.1); (warning background)(accent background)
+- `--warning-border`: hsl(40, 92%, 62%); (warning borders)
+
+- `--success`: hsl(154, 92%, 62%); (primary success - blue)
+- `--success-bg`: hsla(154, 92%, 62%, 0.1); (success background)
+- `--success-border`: hsl(154, 92%, 62%); (success borders)
+
+- `--shadow`: Optimized shadow stack
 
 This hybrid approach provides:
 - **Flexibility**: CSS variables enable runtime theme switching
@@ -161,8 +198,5 @@ This hybrid approach provides:
 
 ## Development Notes
 
-- The project uses **Vue 3's Composition API** exclusively via `<script setup>` syntax
-- **No external state management library** - leverages Vue's reactive system for simplicity
 - **LocalStorage integration** ensures data persistence across browser sessions
-- **Vitest** is configured for unit testing components and business logic
 EOF

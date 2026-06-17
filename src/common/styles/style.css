@@ -9,12 +9,11 @@
   --code-bg: #ffffff;
 
   --accent: hsl(230, 92%, 52%);
-  --accent-bg: hsla(230, 92%, 52%, 0);
+  --accent-bg: hsla(230, 92%, 52%, 1);
   --accent-border: hsl(230, 92%, 52%);
-  /* --accent-border: hsla(226, 100%, 50%, 0.5); */
 
   --danger: hsl(353, 92%, 61%);
-  --danger-bg: hsla(353, 92%, 61%, 0);
+  --danger-bg: hsla(353, 92%, 61%, 1);
   --danger-border: hsl(353, 92%, 61%);
   
   --warning: hsl(40, 92%, 52%);
