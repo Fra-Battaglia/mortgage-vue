@@ -1,8 +1,6 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
-import { store } from '../common/stores/store';
-import { deleteHistory, deleteItem } from '../common/utils/HistoryManager';
-import { selectMortgage, setSelectedMortgages } from '../common/utils/ComparisonManager';
+import { store } from '../store';
 
 export default defineComponent({
 	name: 'AppMortgageHistory',
@@ -14,11 +12,29 @@ export default defineComponent({
 	},
 
 	methods: {
-		deleteItem,
-		deleteHistory,
+		deleteItem(itemIndex:number) {
+			const history = store.storedData;
+			history.splice(itemIndex, 1)
+			
+			localStorage.setItem('mortgageHistory', JSON.stringify(history));
+		},
 
-		selectMortgage,
-		setSelectedMortgages,
+		deleteHistory() {
+			store.storedData = [];
+			localStorage.removeItem('mortgageHistory');
+		},
+
+		selectMortgage(index:number) {
+			if (store.selectedIndices.includes(index)) {
+				store.selectedIndices.splice(index, 1)
+			} else {store.selectedIndices.push(index)}
+
+			this.setSelectedMortgages();
+		},
+
+		setSelectedMortgages() {
+			store.selectedMortgages = Array.from(store.selectedIndices).map(index => store.storedData[Number(index)]);
+		}
 	}
 });
 </script>

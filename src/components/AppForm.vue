@@ -1,30 +1,72 @@
 <script lang="ts">
 import { defineComponent } from "vue";
-import { store } from "../common/stores/store";
-import { calculateMortgage, setRateFixed } from "../common/utils/MortgageManager";
-import { saveToLocalStorage } from "../common/utils/HistoryManager";
+import { store } from "../store";
+import type Mortgage from "../types/Mortgage";
 
 export default defineComponent({
 	name: 'AppForm',
 
 	data() {
 		return {
-			store
+			principalAmount: store.principalAmount,
+			annualRate: store.annualRate,
+			durationYears: store.durationYears,
+			paymentFrequency: store.paymentFrequency,
+			isRateFixed: store.isRateFixed,
+			
+			calculationResults: store.calculationResults,
+
+			// storedData: JSON.parse(localStorage.getItem('mortgageHistory') || '[]'),
 		}
 	},
 
 	methods: {
-		calculateMortgage,
-		setRateFixed,
-		saveToLocalStorage
+		calculateMortgage(P:number, r:number, n:number, f:number) {
+			// Formula: M = P · [ r(1 + r)ⁿ / ((1 + r)ⁿ − 1) ]
+			r = (r / 100) / 12
+			n = n * f
+
+			let M: number = P * (r * (1 + r) ** n / ((1 + r) ** n - 1));
+			M = Number(M.toFixed(2));
+
+			let  totalPaid = Number((M * n).toFixed(2))
+			let  totalInterest = Number((totalPaid - P).toFixed(2));
+
+			const simulationResults:Mortgage = {
+				principal: this.principalAmount,
+				annual_rate: this.annualRate,
+				duration: this.durationYears,
+				payment_frequency: this.paymentFrequency,
+				interest_rate: this.isRateFixed,
+				results: {
+					monthly_payment: M, 
+					total_paid: totalPaid, 
+					total_interest: totalInterest
+				},
+			}
+
+			store.calculationResults = simulationResults;
+
+			this.saveToLocalStorage(store.calculationResults);
+		},
+
+		setRateFixed(value:boolean) {
+			this.isRateFixed = value;
+		},
+
+		saveToLocalStorage(mortgageCalculation:Mortgage) {
+			store.storedData = [...store.storedData, mortgageCalculation];
+			localStorage.setItem('mortgageHistory', JSON.stringify(store.storedData));
+		},
 	}
+
 
 });
 
 </script>
 
 <template>
-	<form class="space-y-6" @submit.prevent="calculateMortgage(store.principalAmount, store.annualRate, store.durationYears, store.paymentFrequency)">
+	<form class="space-y-6" @submit.prevent="calculateMortgage(principalAmount, annualRate, durationYears, paymentFrequency)">
 		<div class="flex flex-col w-full">
 			<label
 				for="input-principal-amount"
@@ -46,7 +88,7 @@ export default defineComponent({
 					max="10000000"
 					placeholder="200,000"
 					required
-					v-model="store.principalAmount"
+					v-model="principalAmount"
 				/>
 			</div>
 		</div>
@@ -68,7 +110,7 @@ export default defineComponent({
 						step="0.05"
 						placeholder="3.5"
 						required
-						v-model="store.annualRate"
+						v-model="annualRate"
 					/>
 					<div
 						class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none"
@@ -94,7 +136,7 @@ export default defineComponent({
 						step="1"
 						placeholder="30"
 						required
-						v-model="store.durationYears"
+						v-model="durationYears"
 					/>
 					<div
 						class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none"
@@ -113,7 +155,7 @@ export default defineComponent({
 			<select
 				id="installments-select"
 				class="block w-full rounded-lg bg-(--code-bg)/40 border border-(--border) text-(--text-h) placeholder-(--text) focus:border-(--accent) focus:ring-(--accent) sm:text-sm py-2.5 px-3 transition-all duration-200"
-				v-model="store.paymentFrequency"
+				v-model="paymentFrequency"
 			>
 				<option :value=12 selected>
 					Monthly (12/year)
@@ -135,18 +177,18 @@ export default defineComponent({
 				<button
 					type="button"
 					role="switch"
-					:aria-checked="store.isRateFixed"
+					:aria-checked="isRateFixed"
 					aria-labelledby="toggle-interest-rate-flag-label"
-					:class="`px-4 py-1.5 rounded-md text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer ${store.isRateFixed ? 'bg-(--accent) text-white' : 'text-(--text) hover:text-(--text-h)'}`"
+					:class="`px-4 py-1.5 rounded-md text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer ${isRateFixed ? 'bg-(--accent) text-white' : 'text-(--text) hover:text-(--text-h)'}`"
 					@click="setRateFixed(true)"
 				>
 					Fixed</button
 				><button
 					type="button"
 					role="switch"
-					:aria-checked="!store.isRateFixed"
+					:aria-checked="!isRateFixed"
 					aria-labelledby="toggle-interest-rate-flag-label"
-					:class="`px-4 py-1.5 rounded-md text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer ${!store.isRateFixed ? 'bg-(--accent) text-white' : 'text-(--text) hover:text-(--text-h)'} `"
+					:class="`px-4 py-1.5 rounded-md text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer ${!isRateFixed ? 'bg-(--accent) text-white' : 'text-(--text) hover:text-(--text-h)'} `"
 					@click="setRateFixed(false)"
 				>
 					Variable

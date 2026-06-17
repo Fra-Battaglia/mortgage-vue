@@ -1,8 +1,7 @@
 <script lang="ts">
 import { defineComponent, type PropType } from "vue";
-import { store } from "../common/stores/store";
-import type Mortgage from "../common/types/Mortgage";
-import { removeSelectedMortgage, setSelectedMortgages } from "../common/utils/ComparisonManager";
+import type Mortgage from "../types/Mortgage";
+import { store } from "../store";
 
 export default defineComponent({
 	name: "AppMortgageCard",
@@ -13,8 +12,14 @@ export default defineComponent({
 	},
 
 	methods: {
-		removeSelectedMortgage,
-		setSelectedMortgages
+		removeSelectedMortgages(itemIndex:number) {
+			store.selectedIndices.splice(itemIndex, 1)
+			this.setSelectedMortgages();
+		},
+		
+		setSelectedMortgages() {
+			store.selectedMortgages = Array.from(store.selectedIndices).map(index => store.storedData[Number(index)]);
+		}
 	},
 
 	props: {
@@ -36,7 +41,7 @@ export default defineComponent({
 		<div>
 			<div class="flex justify-between items-center">
 				<button class="text-xs font-semibold text-(--accent) bg-(--accent-bg) p-1 rounded-md border border-(--accent)/20">
-					<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" @click="removeSelectedMortgage(index)" class="lucide lucide-x-icon lucide-x text-sm cursor-pointer"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+					<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" @click="removeSelectedMortgages(index)" class="lucide lucide-x-icon lucide-x text-sm cursor-pointer"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
 				</button>
 				<span
 					class="text-xs font-semibold uppercase tracking-widest text-(--accent) bg-(--accent-bg) px-3 py-1 rounded-md border border-(--accent)/20">

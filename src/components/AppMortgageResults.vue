@@ -1,6 +1,6 @@
 <script lang="ts">
 import { defineComponent, type PropType } from "vue";
-import type Mortgage from "../common/types/Mortgage";
+import type Mortgage from "../types/Mortgage";
 
 export default defineComponent({
 	props: {

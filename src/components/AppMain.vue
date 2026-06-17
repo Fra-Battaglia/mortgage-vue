@@ -2,7 +2,7 @@
 import { defineComponent } from "vue";
 import AppMortgageResults from "./AppMortgageResults.vue";
 import AppForm from "./AppForm.vue";
-import { store } from "../common/stores/store";
+import { store } from "../store";
 import AppMortgageHistory from "./AppMortgageHistory.vue";
 import AppComparisonPanel from "./AppComparisonPanel.vue";
 
@@ -16,8 +16,8 @@ export default defineComponent({
 	},
 
 	components: {
-		AppForm,
 		AppMortgageResults,
+		AppForm,
 		AppMortgageHistory,
 		AppComparisonPanel,
 	},
@@ -51,11 +51,7 @@ export default defineComponent({
 				/>
 			</div>
 		</div>
-
-		<!-- History Panel -->
 		<AppMortgageHistory />
-
-		<!-- Comparison Panel -->
-		<AppComparisonPanel v-if="store.selectedMortgages.length > 0" />
+		<AppComparisonPanel />
 	</div>
 </template>
