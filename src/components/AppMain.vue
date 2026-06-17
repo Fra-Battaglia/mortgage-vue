@@ -3,6 +3,8 @@ import { defineComponent } from "vue";
 import AppMortgageResults from "./AppMortgageResults.vue";
 import AppForm from "./AppForm.vue";
 import { store } from "../store";
+import AppMortgageHistory from "./AppMortgageHistory.vue";
+import AppComparisonPanel from "./AppComparisonPanel.vue";
 
 export default defineComponent({
 	name: 'AppMain',
@@ -16,13 +18,15 @@ export default defineComponent({
 	components: {
 		AppMortgageResults,
 		AppForm,
+		AppMortgageHistory,
+		AppComparisonPanel,
 	},
 	
 });
 </script>
 
 <template>
-	<div class="container">
+	<div class="container pb-8">
 		<h1 class="text-4xl font-semibold text-center my-8 text-(--text-h)">
 			Mortgage Calculation
 		</h1>
@@ -47,5 +51,7 @@ export default defineComponent({
 				/>
 			</div>
 		</div>
+		<AppMortgageHistory />
+		<AppComparisonPanel />
 	</div>
 </template>

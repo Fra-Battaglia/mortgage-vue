@@ -9,4 +9,9 @@ export const store = reactive({
 	isRateFixed: true,
 
 	calculationResults: null as null | Mortgage,
+
+	storedData: JSON.parse(localStorage.getItem('mortgageHistory') || '[]') as Mortgage[],
+
+	selectedIndices: [] as Number[],
+	selectedMortgages: [] as Mortgage[],
 })

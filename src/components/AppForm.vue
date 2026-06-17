@@ -5,7 +5,7 @@ import type Mortgage from "../types/Mortgage";
 
 export default defineComponent({
 	name: 'AppForm',
-	
+
 	data() {
 		return {
 			principalAmount: store.principalAmount,
@@ -15,14 +15,16 @@ export default defineComponent({
 			isRateFixed: store.isRateFixed,
 			
 			calculationResults: store.calculationResults,
+
+			// storedData: JSON.parse(localStorage.getItem('mortgageHistory') || '[]'),
 		}
 	},
 
 	methods: {
-		calculateMortgage(P:number, r:number, n:number) {
+		calculateMortgage(P:number, r:number, n:number, f:number) {
 			// Formula: M = P · [ r(1 + r)ⁿ / ((1 + r)ⁿ − 1) ]
 			r = (r / 100) / 12
-			n = n * 12
+			n = n * f
 
 			let M: number = P * (r * (1 + r) ** n / ((1 + r) ** n - 1));
 			M = Number(M.toFixed(2));
@@ -45,18 +47,26 @@ export default defineComponent({
 
 			store.calculationResults = simulationResults;
 
+			this.saveToLocalStorage(store.calculationResults);
 		},
 
 		setRateFixed(value:boolean) {
 			this.isRateFixed = value;
 		},
+
+		saveToLocalStorage(mortgageCalculation:Mortgage) {
+			store.storedData = [...store.storedData, mortgageCalculation];
+			localStorage.setItem('mortgageHistory', JSON.stringify(store.storedData));
+		},
 	}
+
+
 });
 
 </script>
 
 <template>
-	<form class="space-y-6" @submit.prevent="calculateMortgage(principalAmount, annualRate, durationYears)">
+	<form class="space-y-6" @submit.prevent="calculateMortgage(principalAmount, annualRate, durationYears, paymentFrequency)">
 		<div class="flex flex-col w-full">
 			<label
 				for="input-principal-amount"
@@ -147,12 +157,12 @@ export default defineComponent({
 				class="block w-full rounded-lg bg-(--code-bg)/40 border border-(--border) text-(--text-h) placeholder-(--text) focus:border-(--accent) focus:ring-(--accent) sm:text-sm py-2.5 px-3 transition-all duration-200"
 				v-model="paymentFrequency"
 			>
-				<option value="12" selected>
+				<option :value=12 selected>
 					Monthly (12/year)
 				</option>
-				<option value="24">Semi-Monthly (24/year)</option>
-				<option value="26">Bi-Weekly (26/year)</option>
-				<option value="52">Weekly (52/year)</option>
+				<!-- <option :value=24>Semi-Monthly (24/year)</option>
+				<option :value=26>Bi-Weekly (26/year)</option>
+				<option :value=52>Weekly (52/year)</option> -->
 			</select>
 		</div>
 		<div class="flex flex-col w-full">
