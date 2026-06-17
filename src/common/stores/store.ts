@@ -1,5 +1,5 @@
 import { reactive } from "vue";
-import type Mortgage from "./types/Mortgage";
+import type Mortgage from "../types/Mortgage";
 
 export const store = reactive({
 	principalAmount: 200000,
